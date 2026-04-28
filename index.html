@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="小学英语单词学习游戏 - 卡通风格记单词">
+    <title>英语单词小卫士 - 趣味记单词游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 游戏头部 -->
+        <header class="game-header">
+            <h1 class="game-title">🎮 英语单词小卫士</h1>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">得分</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">时间</span>
+                    <span class="stat-value" id="timer">60</span>s
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">进度</span>
+                    <span class="stat-value" id="progress">0/10</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 开始画面 -->
+        <div id="startScreen" class="screen active">
+            <div class="start-content">
+                <div class="emoji-large">📚</div>
+                <h2>欢迎来到单词小游戏</h2>
+                <p>这是一款有趣的英语单词学习游戏</p>
+                <div class="features">
+                    <div class="feature">✨ 精选小学英语词汇</div>
+                    <div class="feature">⏱️ 刺激的时间挑战</div>
+                    <div class="feature">🎯 中英配对答题</div>
+                    <div class="feature">🏆 实时计分排名</div>
+                </div>
+                <div class="difficulty-selector">
+                    <p>选择难度</p>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" data-difficulty="easy">
+                            <span class="emoji">🌱</span>
+                            <span>简单</span>
+                        </button>
+                        <button class="difficulty-btn active" data-difficulty="medium">
+                            <span class="emoji">🔥</span>
+                            <span>中等</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard">
+                            <span class="emoji">⚡</span>
+                            <span>困难</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="startBtn" class="btn btn-primary btn-large">开始游戏</button>
+            </div>
+        </div>
+
+        <!-- 游戏画面 -->
+        <div id="gameScreen" class="screen">
+            <div class="game-content">
+                <div class="question-panel">
+                    <p class="question-label">请选择正确的答案</p>
+                    <div class="word-card chinese">
+                        <span id="chineseWord" class="word-text">加载中...</span>
+                    </div>
+                </div>
+
+                <div class="options-panel">
+                    <button class="option-btn" data-index="0">
+                        <span class="option-letter">A</span>
+                        <span class="option-text" id="option0">加载中...</span>
+                    </button>
+                    <button class="option-btn" data-index="1">
+                        <span class="option-letter">B</span>
+                        <span class="option-text" id="option1">加载中...</span>
+                    </button>
+                    <button class="option-btn" data-index="2">
+                        <span class="option-letter">C</span>
+                        <span class="option-text" id="option2">加载中...</span>
+                    </button>
+                    <button class="option-btn" data-index="3">
+                        <span class="option-letter">D</span>
+                        <span class="option-text" id="option3">加载中...</span>
+                    </button>
+                </div>
+
+                <!-- 反馈提示 -->
+                <div id="feedback" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- 游戏结束画面 -->
+        <div id="endScreen" class="screen">
+            <div class="end-content">
+                <div class="emoji-large" id="endEmoji">🎉</div>
+                <h2 id="endTitle">游戏结束!</h2>
+                <div class="final-stats">
+                    <div class="final-stat">
+                        <span class="stat-label">最终得分</span>
+                        <span class="stat-value final-value" id="finalScore">0</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="stat-label">答对数</span>
+                        <span class="stat-value final-value" id="correctCount">0</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="stat-label">accuracy</span>
+                        <span class="stat-value final-value" id="accuracy">0%</span>
+                    </div>
+                </div>
+                <div class="performance-message" id="performanceMessage"></div>
+                <div class="button-group">
+                    <button id="restartBtn" class="btn btn-primary">再来一局</button>
+                    <button id="homeBtn" class="btn btn-secondary">返回主菜单</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="words.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

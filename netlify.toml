@@ -1,0 +1,25 @@
+[build]
+  publish = "."
+  command = "echo 'Static site - no build required'"
+
+[dev]
+  # 本地开发服务器配置
+  port = 8888
+  publish = "."
+
+# 缓存设置
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+
+# 重定向设置（SPA单页应用可用）
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
